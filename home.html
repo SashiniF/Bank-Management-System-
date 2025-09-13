@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banking Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      background-image: url('img/bg3.jpg'); /* Update with your image filename */
+      background-size: 80%; /* Decrease the size of the background image */
+      background-repeat: no-repeat; /* Prevent the image from repeating */
+      background-position: center; /* Center the background image */
+    }
+    
+    .top-bar {
+      background-color: rgba(51, 51, 51, 0.8); /* Slightly transparent background */
+      color: #fff;
+      padding: 0 20px; /* Horizontal padding only */
+      display: flex;
+      align-items: center; /* Align items vertically */
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 60px; /* Fixed height for the top bar */
+    }
+
+    .top-bar img {
+      height: 60px; /* Adjust the logo height */
+      margin-right: 20px; /* Space between image and buttons */
+    }
+
+    .nav-items {
+      display: flex; /* Use flexbox for the buttons */
+      justify-content: center; /* Center the buttons */
+      flex-grow: 1; /* Allow the nav-items to grow */
+      margin-left: auto; /* Push the nav-items to the right */
+      margin-right: auto; /* Center align */
+    }
+
+    .top-bar a, .top-bar button {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px; /* Adjust margin for spacing */
+      padding: 12px 18px;
+      background-color: #555;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .top-bar a:hover, .top-bar button:hover {
+      background-color: #777;
+    }
+
+    .top-bar .nav-item.active {
+      position: relative;
+    }
+
+    .top-bar .nav-item.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -15px;
+      height: 4px;
+      background-color: red;
+    }
+    
+    .main-content {
+      padding: 20px;
+      margin-top: 80px;
+    }
+
+    h1 {
+      color: black;
+      font-weight: bold;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <img src="img/images.png" alt="Logo"> <!-- Replace with your image path -->
+    <div class="nav-items"> <!-- Centering container -->
+      <button id="accountInfoBtn" class="nav-item">My Account Info</button>
+      <button id="accountBalanceBtn" class="nav-item">Account Balance</button>
+      <button id="withdrawBtn" class="nav-item">Withdraw</button>
+      <button id="depositeBtn" class="nav-item">Deposite</button>
+      <button id="transactionBtn" class="nav-item">Transactions</button>
+      <button id="contactUsBtn" class="nav-item">Contact Us</button>
+      <button id="exitBtn" class="nav-item">Exit</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <h1>Welcome to Your Home Banking</h1>
+    <p>Wherever life moves, we're right with you.</p>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const items = document.querySelectorAll('.top-bar .nav-item');
+
+        items.forEach(item => {
+            item.addEventListener('click', function(event) {
+                event.preventDefault(); // Prevent default link behavior
+                items.forEach(i => i.classList.remove('active')); // Remove active class from all items
+                this.classList.add('active'); // Add active class to the clicked item
+
+                // Redirect based on which button is clicked
+                if (this.id === 'accountInfoBtn') {
+                    window.location.href = 'AccountInfo.html'; // Redirect to AccountInfo.html
+                } else if (this.id === 'accountBalanceBtn') {
+                    window.location.href = 'accBalance.html'; // Redirect to accBalance.html
+                } else if (this.id === 'withdrawBtn') {
+                    window.location.href = 'Withdraw.html'; // Redirect to Withdraw.html
+                } else if (this.id === 'depositeBtn') {
+                    window.location.href = 'deposite.html'; // Redirect to deposite.html
+                } else if (this.id === 'transactionBtn') {
+                    window.location.href = 'transaction.html'; // Redirect to transaction.html
+                } else if (this.id === 'contactUsBtn') {
+                    window.location.href = 'contact.html'; // Redirect to contact.html
+                } else if (this.id === 'exitBtn') {
+                    window.location.href = 'exit.html'; // Redirect to exit.html
+                }
+            });
+        });
+
+        // Optionally, set the default active item
+        const defaultActive = document.querySelector('.top-bar .nav-item');
+        if (defaultActive) {
+            defaultActive.classList.add('active');
+        }
+    });
+  </script>
+</body>
+</html>

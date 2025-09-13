@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('img/bg4.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 36px;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            margin: 5px;
+            background-color: #03A9F4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 200px;
+            font-size: 18px;
+        }
+        button:hover {
+            background-color: #0288D1;
+        }
+        .custom-amount {
+            display: none;
+            margin-top: 10px;
+        }
+        input[type="number"] {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 200px;
+            font-size: 18px;
+        }
+        .submit-button {
+            background-color: #f44336;
+        }
+        .submit-button:hover {
+            background-color: #e53935;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px;
+            }
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Withdrawal</h1>
+        <div class="button-group">
+            <button onclick="setAmount(100)">$100</button>
+            <button onclick="setAmount(200)">$200</button>
+            <button onclick="setAmount(500)">$500</button>
+            <button onclick="setAmount(1000)">$1000</button>
+            <button onclick="toggleCustomAmount()">Other Amount</button>
+        </div>
+        <div id="customAmountDiv" class="custom-amount">
+            <label for="customAmount">Enter other amount:</label>
+            <input type="number" id="customAmount" name="customAmount" min="1" step="0.01">
+        </div>
+        <button id="submitWithdrawal" class="submit-button" onclick="submitWithdrawal()">Submit Withdrawal</button>
+    </div>
+
+    <script>
+        // Initialize balance if it doesn't exist
+        if (localStorage.getItem('accountBalance') === null) {
+            localStorage.setItem('accountBalance', '1000.00'); // Default balance
+        }
+
+        function setAmount(amount) {
+            document.getElementById('customAmount').value = amount;
+            document.getElementById('customAmountDiv').style.display = 'none';
+        }
+
+        function toggleCustomAmount() {
+            const customAmountDiv = document.getElementById('customAmountDiv');
+            customAmountDiv.style.display = customAmountDiv.style.display === 'none' ? 'block' : 'none';
+            document.getElementById('customAmount').value = '';
+        }
+
+        function submitWithdrawal() {
+            const customAmount = document.getElementById('customAmount').value;
+            if (!customAmount) {
+                alert('Please select a withdrawal amount.');
+                return;
+            }
+
+            const currentBalance = parseFloat(localStorage.getItem('accountBalance'));
+            if (parseFloat(customAmount) > currentBalance) {
+                alert('Insufficient balance for this withdrawal.');
+                return;
+            }
+
+            // Update balance in localStorage
+            const newBalance = currentBalance - parseFloat(customAmount);
+            localStorage.setItem('accountBalance', newBalance.toFixed(2));
+
+            // Save transaction details
+            const transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+            const transaction = {
+                date: new Date().toISOString().slice(0, 10),
+                type: 'Withdrawal',
+                amount: parseFloat(customAmount).toFixed(2),
+                balance: newBalance.toFixed(2)
+            };
+            transactions.push(transaction);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+
+            // Redirect to the confirmation page with the amount
+            window.location.href = 'WithdrawConfirmation.jsp?customAmount=' + encodeURIComponent(customAmount);
+        }
+    </script>
+</body>
+</html>

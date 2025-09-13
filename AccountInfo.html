@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('img/bg.jpg'); /* Add your background image */
+            background-size: cover; /* Cover the entire viewport */
+            background-position: center; /* Center the background image */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full viewport height */
+        }
+        .container {
+            width: 80%; /* Increase the width of the container */
+            max-width: 700px; /* Set a max width */
+            background: rgba(255, 255, 255, 0.9); /* Slightly transparent white background */
+            padding: 30px; /* Increase padding */
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            font-size: 28px; /* Increased font size */
+        }
+        .field {
+            margin-bottom: 20px; /* Increased margin for spacing */
+        }
+        .field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 20px; /* Increased font size */
+        }
+        .field input {
+            width: 100%;
+            padding: 12px; /* Increased padding for larger input size */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 20px; /* Increased font size for input */
+        }
+        .change-password {
+            text-align: right;
+            margin-top: 10px;
+        }
+        .change-password a {
+            color: #007BFF;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 20px; /* Increased font size */
+        }
+        .change-password a:hover {
+            text-decoration: underline;
+        }
+        .password-change-form {
+            display: none;
+            margin-top: 20px;
+        }
+        .save-button {
+            padding: 12px 15px; /* Increased padding */
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px; /* Increased font size */
+        }
+        .save-button:hover {
+            background-color: #0056b3;
+        }
+        .home-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .home-button svg {
+            width: 24px;
+            height: 24px;
+            fill: #007BFF;
+        }
+        .home-button:hover svg {
+            fill: #0056b3;
+        }
+        .error-message {
+            color: red;
+            font-size: 16px;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+    <script>
+        function togglePasswordChange() {
+            const form = document.getElementById('passwordChangeForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+            document.getElementById('error-message').textContent = ''; // Clear any previous error message
+        }
+
+        function goHome() {
+            // Redirect to home page (replace 'home.html' with your actual home page URL)
+            window.location.href = 'home.html';
+        }
+
+        function savePassword() {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorMessage = document.getElementById('error-message');
+
+            if (newPassword === confirmPassword) {
+                alert('Password changed!');
+                errorMessage.textContent = ''; // Clear any previous error message
+            } else {
+                errorMessage.textContent = 'Passwords do not match!';
+            }
+        }
+    </script>
+</head>
+<body>
+
+<button class="home-button" onclick="goHome()">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 3l9 9h-3v9h-6v-6h-6v6H3v-9H0l12-9z"/>
+    </svg>
+</button>
+
+<div class="container">
+    <h2>Account Information</h2>
+    
+    <div class="field">
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" value="Sashini Fonseka" readonly>
+    </div>
+    
+    <div class="field">
+        <label for="email">Email:</label>
+        <input type="email" id="email" value="fonsekasashini1@gmail.com" readonly>
+    </div>
+    
+    <div class="field">
+        <label for="mobile">Mobile Number:</label>
+        <input type="tel" id="mobile" value="1860-141-9816" readonly>
+    </div>
+    
+    <div class="field">
+        <label for="password">Password:</label>
+        <input type="password" id="password" value="********" readonly>
+    </div>
+    
+    <div class="change-password">
+        <a onclick="togglePasswordChange()">Change Password</a>
+    </div>
+
+    <div class="password-change-form" id="passwordChangeForm">
+        <div class="field">
+            <label for="newPassword">Enter New Password:</label>
+            <input type="password" id="newPassword">
+        </div>
+        <div class="field">
+            <label for="confirmPassword">Confirm New Password:</label>
+            <input type="password" id="confirmPassword">
+        </div>
+        <button class="save-button" onclick="savePassword()">Save</button>
+        <div class="error-message" id="error-message"></div>
+    </div>
+</div>
+
+</body>
+</html>

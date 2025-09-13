@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('img/bg6.png'); /* Replace with your image path */
+      background-size: cover; /* Make the background cover the entire body */
+      background-position: center; /* Center the background image */
+      background-repeat: no-repeat; /* Prevent the image from repeating */
+    }
+    header {
+      background-color: rgba(51, 51, 51, 0.8); /* Semi-transparent background for readability */
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    header img {
+      height: 60px;
+      margin-right: 15px;
+      position: absolute;
+      left: 20px;
+    }
+    header a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.9); /* Light background for content area */
+      border-radius: 8px; /* Rounded corners for the container */
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      font-size: 28px; /* Reduced font size */
+    }
+    .help-topics {
+      display: flex; /* Changed from grid to flex */
+      justify-content: space-around; /* Space the boxes evenly */
+      margin-bottom: 20px; /* Space below the help topics */
+    }
+    .help-topic {
+      background-color: white;
+      border: 1px solid #ccc;
+      padding: 5px; /* Further reduced padding */
+      text-align: center;
+      cursor: pointer;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Reduced shadow */
+      width: 90px; /* Fixed width for square shape */
+      height: 90px; /* Fixed height for square shape */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.2s; /* Add a transition effect */
+    }
+    .help-topic:hover {
+      transform: scale(1.05); /* Slightly enlarge on hover */
+    }
+    .help-topic.active {
+      border-color: red;
+    }
+    .help-topic img {
+      width: auto;
+      height: auto;
+      max-width: 40px; /* Further reduced maximum width of images */
+      max-height: 40px; /* Further reduced maximum height of images */
+      object-fit: contain;
+    }
+    .problem-box {
+      display: none;
+      background-color: white;
+      border: 1px solid #ccc;
+      padding: 15px; /* Reduced padding */
+      margin-top: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .contact-info {
+      background-color: white;
+      padding: 15px; /* Reduced padding */
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      margin-top: 20px;
+    }
+    .contact-info p {
+      margin: 8px 0; /* Reduced margin */
+    }
+    @media (max-width: 600px) {
+      .container, .contact-info {
+        padding: 15px;
+      }
+      header a {
+        font-size: 18px;
+      }
+      header img {
+        height: 50px; /* Adjust height for mobile */
+      }
+      .help-topic img {
+        max-width: 60px; /* Adjusted for mobile */
+        max-height: 60px; /* Adjusted for mobile */
+      }
+      .help-topics {
+        flex-direction: column; /* Stack vertically on small screens */
+        align-items: center; /* Center align */
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="img/bg2.png" alt="Logo">
+    <a href="#">Customer Service</a>
+  </header>
+
+  <div class="container">
+    <h1>Choose Your Help Topic</h1>
+    <div class="help-topics">
+      <div class="help-topic" data-topic="Log on">
+        <img src="img/logon.png" alt="Log on">
+        <h3>Log on help</h3>
+      </div>
+      <div class="help-topic" data-topic="Account Opening">
+        <img src="img/account.png" alt="Account Opening">
+        <h3>Account Opening</h3>
+      </div>
+      <div class="help-topic" data-topic="Transfer Money">
+        <img src="img/transfer.png" alt="Transfer Money">
+        <h3>Transfer Money</h3>
+      </div>
+      <div class="help-topic" data-topic="Payments, Billing & Fees">
+        <img src="img/payment.jpg" alt="Payments, Billing & Fees">
+        <h3>Payments</h3>
+      </div>
+    </div>
+    <div class="problem-box">
+      <h2>Please describe your problem:</h2>
+      <textarea id="problem-description" rows="4"></textarea>
+      <button id="submit-problem">Submit</button>
+    </div>
+
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p>Email: <a href="mailto:info@example.com">info@example.com</a></p>
+      <p>Phone: <a href="tel:+1234567890">+1 234 567 890</a></p>
+    </div>
+  </div>
+
+  <script>
+    const helpTopics = document.querySelectorAll('.help-topic');
+    const problemBox = document.querySelector('.problem-box');
+
+    helpTopics.forEach(topic => {
+      topic.addEventListener('click', () => {
+        helpTopics.forEach(t => t.classList.remove('active'));
+        topic.classList.add('active');
+        problemBox.style.display = 'block';
+        document.querySelector('#problem-description').placeholder = `Describe your ${topic.dataset.topic} problem`;
+      });
+    });
+
+    document.getElementById('submit-problem').addEventListener('click', () => {
+      console.log('Problem submitted:', document.getElementById('problem-description').value);
+    });
+  </script>
+</body>
+</html>

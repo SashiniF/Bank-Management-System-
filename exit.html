@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exit Page - Bank Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('img/bg10.jpg'); /* Wallpaper image path */
+            background-size: cover; /* Cover the entire viewport */
+            background-position: center; /* Center the image */
+            margin: 0;
+            display: flex; /* Use flexbox to center content */
+            align-items: center; /* Center vertically */
+            justify-content: center; /* Center horizontally */
+            height: 100vh; /* Full viewport height */
+            position: relative; /* Set position for the container */
+        }
+        .top-bar {
+            background-color: rgba(255, 0, 0, 0.8); /* Semi-transparent red */
+            color: white;
+            padding: 10px 20px;
+            display: flex; /* Use flex for alignment */
+            align-items: center; /* Center items vertically */
+            position: fixed; /* Keep it at the top */
+            top: 0;
+            left: 0;
+            width: 100%; /* Full width */
+        }
+        .logo {
+            height: 80px; /* Increased logo size */
+            margin-right: 20px; /* Space between logo and text */
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin-top: 60px; /* Space for the top bar */
+            text-align: center; /* Center text in the box */
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            color: #666;
+        }
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <img src="img/images.png" alt="Bank Logo" class="logo"> <!-- Logo image path -->
+        <h2>Bank</h2>
+    </div>
+
+    <div class="container">
+        <h1>Thank You!</h1>
+        <p>Thank you for using our online banking services.</p>
+        <p>We appreciate your trust in us!</p>
+        <a href="login.jsp" class="button">Browse</a>
+    </div>
+
+</body>
+</html>
